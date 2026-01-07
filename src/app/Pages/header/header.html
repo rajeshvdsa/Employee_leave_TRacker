@@ -1,0 +1,56 @@
+<nav class="d-flex align-items-start sidebar bg-light" [class.collapsed]="isCollapsed">
+  <div class="sidebar-top p-3 d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center">
+      <button class="btn btn-outline-secondary me-2" (click)="toggle()" aria-label="Toggle sidebar">
+        <i class="fa" [ngClass]="isCollapsed ? 'fa-bars' : 'fa-chevron-left'"></i>
+      </button>
+      <a class="navbar-brand mb-0 h1" routerLink="/">Admin</a>
+    </div>
+  </div>
+
+  <ul class="nav flex-column p-2 mt-2">
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center" routerLink="/dashboard">
+        <i class="fa fa-tachometer mr-2"></i>
+        <span class="link-text">Dashboard</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center" routerLink="/employees">
+        <i class="fa fa-users mr-2"></i>
+        <span class="link-text">Employees</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center" routerLink="/leaves">
+        <i class="fa fa-calendar mr-2"></i>
+        <span class="link-text">Leave Requests</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center" routerLink="/reports">
+        <i class="fa fa-bar-chart mr-2"></i>
+        <span class="link-text">Leave Balance</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="mt-auto p-3 user-area">
+    <div *ngIf="userName; else loggedOut" class="d-flex align-items-center justify-content-between">
+      <div>
+        <i class="fa fa-user-circle-o fa-2x me-2"></i>
+        <span class="user-name">{{ userName  }}</span>
+      </div>
+      <button *ngIf="!isCollapsed" class="btn btn-sm btn-outline-danger" (click)="logoff()"><i class="fa fa-sign-out"></i> Logoff</button>
+    </div>
+    <ng-template #loggedOut>
+      <a class="btn btn-sm btn-primary" routerLink="/login">Login</a>
+    </ng-template>
+  </div>
+
+</nav>
+
+<!-- place router outlet for page content; add wrapper so it shifts when sidebar toggles -->
+<main class="app-content p-3">
+  <router-outlet></router-outlet>
+</main>
