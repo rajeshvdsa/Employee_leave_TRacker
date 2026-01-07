@@ -35,7 +35,7 @@ export class Employee implements OnInit {
       {
         next: (res: EmployeeModel[]) => {
           this.employeeList = res;
-          console.log(res);
+          console.log(res + "Result");
           this.setPagination();
         },
         error: (err: any) => {
